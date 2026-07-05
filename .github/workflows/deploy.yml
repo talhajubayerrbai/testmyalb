@@ -126,6 +126,7 @@ jobs:
         run: |
           SERVER_IP="${{ steps.get_ip.outputs.server_ip }}"
           ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa ec2-user@"${SERVER_IP}" "sudo mkdir -p /opt/app && sudo chown ec2-user:ec2-user /opt/app"
+          ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa ec2-user@"${SERVER_IP}" "sudo dnf install -y rsync"
           rsync -avz --exclude='.git' --exclude='terraform' --exclude='.github' --exclude='ansible' \
             -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
             ./ ec2-user@"${SERVER_IP}":/opt/app/
